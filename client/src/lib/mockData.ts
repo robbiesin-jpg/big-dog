@@ -210,6 +210,6 @@ export const ROUTES: RouteData[] = [
     description: 'R1 Chain Control at Dew Drop. High winds expected later this evening.',
     driveTimeMins: 185,
     lastUpdated: '30 mins ago',
-    coordinates: [-119.9882, 38.6932], // Carson Pass
+    coordinates: [-119.85, 39.11], // Moved towards eastern edge
   },
 ];
