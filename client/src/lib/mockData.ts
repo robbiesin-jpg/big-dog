@@ -58,6 +58,7 @@ export interface CameraData {
   type: 'traffic' | 'summit';
   elevation?: number;
   lastUpdated: string;
+  coordinates: [number, number];
 }
 
 export const CAMERAS: CameraData[] = [
@@ -68,7 +69,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/i80donnersummit/i80donnersummit.jpg',
     type: 'traffic',
     elevation: 7220,
-    lastUpdated: '1 min ago'
+    lastUpdated: '1 min ago',
+    coordinates: [-120.3204, 39.3175]
   },
   {
     id: 'cam-us50-echo',
@@ -77,7 +79,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/us50echosummit/us50echosummit.jpg',
     type: 'traffic',
     elevation: 7382,
-    lastUpdated: 'Live'
+    lastUpdated: 'Live',
+    coordinates: [-120.0335, 38.8157]
   },
   {
     id: 'cam-palisades-base',
@@ -86,7 +89,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://storage.googleapis.com/squaw-valley/cams/funitel-base.jpg',
     type: 'summit',
     elevation: 6200,
-    lastUpdated: '5 mins ago'
+    lastUpdated: '5 mins ago',
+    coordinates: [-120.2366, 39.1969]
   },
   {
     id: 'cam-heavenly-base',
@@ -95,7 +99,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/gondola-base.jpg',
     type: 'summit',
     elevation: 6255,
-    lastUpdated: 'Live'
+    lastUpdated: 'Live',
+    coordinates: [-119.9419, 38.9566]
   },
   {
     id: 'cam-heavenly-mid',
@@ -104,7 +109,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/observation-deck.jpg',
     type: 'summit',
     elevation: 9123,
-    lastUpdated: '1 min ago'
+    lastUpdated: '1 min ago',
+    coordinates: [-119.9328, 38.9221]
   },
   {
     id: 'cam-heavenly-tamarack',
@@ -113,7 +119,8 @@ export const CAMERAS: CameraData[] = [
     imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/tamarack.jpg',
     type: 'summit',
     elevation: 9150,
-    lastUpdated: '2 mins ago'
+    lastUpdated: '2 mins ago',
+    coordinates: [-119.9234, 38.9298]
   }
 ];
 

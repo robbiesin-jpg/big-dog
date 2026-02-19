@@ -1,9 +1,10 @@
 import { useState } from "react";
-import Map, { Marker, NavigationControl, Source, Layer } from "react-map-gl/maplibre";
+import Map, { Marker, NavigationControl, Source, Layer, Popup } from "react-map-gl/maplibre";
 import maplibregl from "maplibre-gl";
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Badge } from "@/components/ui/badge";
-import { ROUTES, ROUTE_LINES } from "@/lib/mockData";
+import { ROUTES, ROUTE_LINES, CAMERAS } from "@/lib/mockData";
+import { Camera } from "lucide-react";
 
 // Use a known public token for prototyping
 const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
@@ -22,6 +23,8 @@ export function HeroMap() {
     x: number;
     y: number;
   } | null>(null);
+
+  const [selectedCamera, setSelectedCamera] = useState<string | null>(null);
 
   const getMarkerColor = (status: string) => {
     switch (status) {
@@ -90,6 +93,68 @@ export function HeroMap() {
             </div>
           </Marker>
         ))}
+
+        {/* Camera Markers */}
+        {CAMERAS.map((camera) => (
+          <Marker
+            key={camera.id}
+            longitude={camera.coordinates[0]}
+            latitude={camera.coordinates[1]}
+            anchor="bottom"
+            onClick={(e) => {
+              e.originalEvent.stopPropagation();
+              setSelectedCamera(camera.id);
+            }}
+          >
+            <div className="group relative cursor-pointer flex flex-col items-center pb-2 transition-transform hover:scale-110 hover:-translate-y-1">
+              <div className={`p-1.5 rounded-full shadow-lg ring-2 ring-white/50 backdrop-blur-md ${camera.type === 'traffic' ? 'bg-blue-600/90' : 'bg-indigo-600/90'}`}>
+                <Camera className="w-4 h-4 text-white" />
+              </div>
+            </div>
+          </Marker>
+        ))}
+
+        {/* Camera Popup */}
+        {selectedCamera && (() => {
+          const camera = CAMERAS.find(c => c.id === selectedCamera);
+          if (!camera) return null;
+          
+          return (
+            <Popup
+              longitude={camera.coordinates[0]}
+              latitude={camera.coordinates[1]}
+              anchor="top"
+              onClose={() => setSelectedCamera(null)}
+              closeButton={true}
+              closeOnClick={false}
+              className="z-50 min-w-[200px]"
+              maxWidth="300px"
+            >
+              <div className="flex flex-col gap-2 p-1">
+                <h4 className="font-semibold text-slate-800 text-sm">{camera.name}</h4>
+                <div className="relative w-full aspect-video rounded-md overflow-hidden bg-slate-100 border border-slate-200">
+                  <img 
+                    src={camera.imageUrl} 
+                    alt={camera.name}
+                    className="object-cover w-full h-full"
+                    onError={(e: any) => {
+                      e.target.src = 'https://images.unsplash.com/photo-1418985227304-f32df7d84e39?w=400&auto=format&fit=crop&q=60';
+                      e.target.classList.add('opacity-80', 'grayscale');
+                    }}
+                  />
+                  <Badge className="absolute top-1 right-1 bg-black/60 text-white text-[10px] h-4 font-mono px-1 shadow-sm border-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse mr-1" />
+                    LIVE
+                  </Badge>
+                </div>
+                <div className="text-xs text-slate-500 flex justify-between">
+                  <span>{camera.location}</span>
+                  <span>{camera.elevation && `${camera.elevation.toLocaleString()}'`}</span>
+                </div>
+              </div>
+            </Popup>
+          );
+        })()}
 
         {/* Hover Tooltip implementation within map bounds is tricky, 
             so we render it as an absolute div on top of the map container when hoverInfo exists */}
