@@ -14,6 +14,7 @@ export interface RouteData {
   description: string;
   driveTimeMins: number; // from Sacramento/SF area baseline
   lastUpdated: string;
+  coordinates: [number, number]; // [longitude, latitude]
   alert?: {
     type: 'warning' | 'info' | 'critical';
     message: string;
@@ -36,6 +37,7 @@ export const ROUTES: RouteData[] = [
     description: 'R2 Chain Control from Nyack to Truckee. Trucks minimum maximum. Expect 2+ hour delays.',
     driveTimeMins: 210,
     lastUpdated: '10 mins ago',
+    coordinates: [-120.3204, 39.3175], // Donner Summit
     alert: {
       type: 'warning',
       message: 'High wind advisory in effect until 8:00 PM.'
@@ -49,6 +51,7 @@ export const ROUTES: RouteData[] = [
     description: 'Closed from Twin Bridges to Meyers due to avalanche control. Estimated opening: 4:00 PM.',
     driveTimeMins: 999,
     lastUpdated: 'Just now',
+    coordinates: [-120.0335, 38.8157], // Echo Summit
     alert: {
       type: 'critical',
       message: 'Active avalanche control in progress. Do not attempt travel.'
@@ -62,6 +65,7 @@ export const ROUTES: RouteData[] = [
     description: 'Closed around Emerald Bay due to heavy snow and rockfall risk.',
     driveTimeMins: 999,
     lastUpdated: '1 hour ago',
+    coordinates: [-120.0932, 38.9546], // Emerald Bay
   },
   {
     id: 'ca88',
@@ -71,5 +75,6 @@ export const ROUTES: RouteData[] = [
     description: 'R1 Chain Control at Dew Drop. High winds expected later this evening.',
     driveTimeMins: 185,
     lastUpdated: '30 mins ago',
+    coordinates: [-119.9882, 38.6932], // Carson Pass
   },
 ];
