@@ -37,11 +37,11 @@ export function HeroMap() {
     <div className="relative w-full h-[400px] md:h-[550px] lg:h-[650px] rounded-2xl overflow-hidden shadow-2xl border border-slate-200/50 dark:border-slate-800">
       <Map
         {...viewState}
-        onMove={(evt: any) => setViewState(evt.viewState)}
+        onMove={(evt) => setViewState(evt.viewState)}
         mapStyle="mapbox://styles/mapbox/outdoors-v12" // Outdoors style emphasizes terrain
         mapboxAccessToken={MAPBOX_TOKEN}
         terrain={{ source: 'mapbox-dem', exaggeration: 1.5 }} // Enable 3D terrain
-        projection="globe"
+        projection={{name: "globe"}}
       >
         <NavigationControl position="top-right" />
         
@@ -51,7 +51,7 @@ export function HeroMap() {
             longitude={route.coordinates[0]}
             latitude={route.coordinates[1]}
             anchor="bottom"
-            onClick={(e: mapboxgl.MapLayerMouseEvent) => {
+            onClick={(e) => {
               // Prevent map from moving when clicking marker
               e.originalEvent.stopPropagation();
               
