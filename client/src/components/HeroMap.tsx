@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
-import Map, { Marker, NavigationControl } from "react-map-gl";
-import mapboxgl from "mapbox-gl";
-import 'mapbox-gl/dist/mapbox-gl.css';
+import Map, { Marker, NavigationControl } from "react-map-gl/maplibre";
+import maplibregl from "maplibre-gl";
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { Badge } from "@/components/ui/badge";
 import { ROUTES } from "@/lib/mockData";
 
@@ -37,10 +37,7 @@ export function HeroMap() {
       <Map
         {...viewState}
         onMove={(evt) => setViewState(evt.viewState)}
-        mapStyle="mapbox://styles/mapbox/outdoors-v12" // Outdoors style emphasizes terrain
-        mapboxAccessToken={MAPBOX_TOKEN}
-        terrain={{ source: 'mapbox-dem', exaggeration: 1.5 }} // Enable 3D terrain
-        projection={{name: "globe"}}
+        mapStyle="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json" // Free base map that supports pitch/rotation without a token
       >
         <NavigationControl position="top-right" />
         
