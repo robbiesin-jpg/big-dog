@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
-import Map, { Marker, NavigationControl } from "react-map-gl/maplibre";
+import { useState } from "react";
+import Map, { Marker, NavigationControl, Source, Layer } from "react-map-gl/maplibre";
 import maplibregl from "maplibre-gl";
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Badge } from "@/components/ui/badge";
-import { ROUTES } from "@/lib/mockData";
+import { ROUTES, ROUTE_LINES } from "@/lib/mockData";
 
 // Use a known public token for prototyping
 const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
@@ -40,6 +40,26 @@ export function HeroMap() {
         mapStyle="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json" // Free base map that supports pitch/rotation without a token
       >
         <NavigationControl position="top-right" />
+        
+        {/* GeoJSON Route Lines for Traffic */}
+        <Source id="route-lines" type="geojson" data={ROUTE_LINES as any}>
+          <Layer 
+            id="route-lines-layer" 
+            type="line" 
+            paint={{
+              'line-color': [
+                'match',
+                ['get', 'status'],
+                'Closed', '#D32F2F', // Red for closed/blocked
+                'Chains Required', '#FF6F00', // Orange for heavy traffic/chains
+                'Open', '#388E3C', // Green
+                '#888'
+              ],
+              'line-width': 5,
+              'line-opacity': 0.8
+            }}
+          />
+        </Source>
         
         {ROUTES.map((route) => (
           <Marker

@@ -89,6 +89,24 @@ export const CAMERAS: CameraData[] = [
     lastUpdated: '5 mins ago'
   },
   {
+    id: 'cam-heavenly-base',
+    name: 'Heavenly Village Gondola',
+    location: 'South Lake Tahoe',
+    imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/gondola-base.jpg',
+    type: 'summit',
+    elevation: 6255,
+    lastUpdated: 'Live'
+  },
+  {
+    id: 'cam-heavenly-mid',
+    name: 'Observation Deck',
+    location: 'Heavenly Mountain',
+    imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/observation-deck.jpg',
+    type: 'summit',
+    elevation: 9123,
+    lastUpdated: '1 min ago'
+  },
+  {
     id: 'cam-heavenly-tamarack',
     name: 'Tamarack Lodge',
     location: 'Heavenly Mountain',
@@ -98,6 +116,41 @@ export const CAMERAS: CameraData[] = [
     lastUpdated: '2 mins ago'
   }
 ];
+
+export const ROUTE_LINES = {
+  type: 'FeatureCollection',
+  features: [
+    {
+      type: 'Feature',
+      properties: { id: 'i80', status: 'Chains Required', traffic: 'heavy' },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-120.95, 39.1], // Colfax area
+          [-120.8, 39.2],
+          [-120.6, 39.3],
+          [-120.4, 39.32],
+          [-120.3204, 39.3175], // Donner Summit
+          [-120.18, 39.32]  // Truckee
+        ]
+      }
+    },
+    {
+      type: 'Feature',
+      properties: { id: 'us50', status: 'Closed', traffic: 'blocked' },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-120.8, 38.72], // Placerville
+          [-120.5, 38.76],
+          [-120.3, 38.8],
+          [-120.0335, 38.8157], // Echo Summit
+          [-119.98, 38.88] // South Lake Tahoe
+        ]
+      }
+    }
+  ]
+};
 
 export const ROUTES: RouteData[] = [
   {
