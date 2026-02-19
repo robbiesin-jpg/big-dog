@@ -1,38 +1,32 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { type SmsSubscription, type InsertSmsSubscription, smsSubscriptions } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  createSubscription(sub: InsertSmsSubscription): Promise<SmsSubscription>;
+  getSubscriptionByPhone(phoneNumber: string): Promise<SmsSubscription | undefined>;
+  getActiveSubscriptions(): Promise<SmsSubscription[]>;
+  deactivateSubscription(id: string): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async createSubscription(sub: InsertSmsSubscription): Promise<SmsSubscription> {
+    const [result] = await db.insert(smsSubscriptions).values(sub).returning();
+    return result;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getSubscriptionByPhone(phoneNumber: string): Promise<SmsSubscription | undefined> {
+    const [result] = await db.select().from(smsSubscriptions).where(eq(smsSubscriptions.phoneNumber, phoneNumber));
+    return result;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getActiveSubscriptions(): Promise<SmsSubscription[]> {
+    return db.select().from(smsSubscriptions).where(eq(smsSubscriptions.active, true));
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async deactivateSubscription(id: string): Promise<void> {
+    await db.update(smsSubscriptions).set({ active: false }).where(eq(smsSubscriptions.id, id));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
