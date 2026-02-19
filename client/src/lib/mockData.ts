@@ -14,6 +14,10 @@ export interface RouteData {
   description: string;
   driveTimeMins: number; // from Sacramento/SF area baseline
   lastUpdated: string;
+  alert?: {
+    type: 'warning' | 'info' | 'critical';
+    message: string;
+  };
 }
 
 export const ELEVATION_BANDS: ElevationData[] = [
@@ -32,6 +36,10 @@ export const ROUTES: RouteData[] = [
     description: 'R2 Chain Control from Nyack to Truckee. Trucks minimum maximum. Expect 2+ hour delays.',
     driveTimeMins: 210,
     lastUpdated: '10 mins ago',
+    alert: {
+      type: 'warning',
+      message: 'High wind advisory in effect until 8:00 PM.'
+    }
   },
   {
     id: 'us50',
@@ -41,6 +49,10 @@ export const ROUTES: RouteData[] = [
     description: 'Closed from Twin Bridges to Meyers due to avalanche control. Estimated opening: 4:00 PM.',
     driveTimeMins: 999,
     lastUpdated: 'Just now',
+    alert: {
+      type: 'critical',
+      message: 'Active avalanche control in progress. Do not attempt travel.'
+    }
   },
   {
     id: 'ca89',
