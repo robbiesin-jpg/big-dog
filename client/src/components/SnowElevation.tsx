@@ -1,12 +1,17 @@
-import { ELEVATION_BANDS } from "@/lib/mockData";
-import { CloudRain, CloudSnow, Snowflake, Wind } from "lucide-react";
+import { REGIONAL_ELEVATION_DATA } from "@/lib/mockData";
+import { CloudRain, CloudSnow, Snowflake, Wind, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useState } from "react";
 
 export function SnowElevation() {
+  const [activeRegion, setActiveRegion] = useState('North Lake');
+
   const getIcon = (condition: string) => {
     switch (condition) {
       case 'Rain': return <CloudRain className="w-6 h-6 text-blue-400" />;
       case 'Mixed': return <CloudSnow className="w-6 h-6 text-blue-300" />;
+      case 'Snow': return <Snowflake className="w-6 h-6 text-blue-200" />;
       case 'Heavy Snow': return <Snowflake className="w-6 h-6 text-indigo-400 animate-pulse" />;
       case 'Blizzard': return <Wind className="w-6 h-6 text-white animate-bounce" />;
       default: return <Snowflake className="w-6 h-6 text-blue-200" />;
@@ -17,27 +22,45 @@ export function SnowElevation() {
     switch (condition) {
       case 'Rain': return 'from-blue-50 to-blue-100/50 dark:from-blue-900/20 dark:to-blue-800/10';
       case 'Mixed': return 'from-indigo-50 to-blue-50/50 dark:from-indigo-900/20 dark:to-blue-900/10';
+      case 'Snow': return 'from-slate-50 to-blue-50 dark:from-slate-800/40 dark:to-blue-900/20';
       case 'Heavy Snow': return 'from-indigo-100 to-indigo-50 dark:from-indigo-800/30 dark:to-indigo-900/20';
       case 'Blizzard': return 'from-slate-200 to-indigo-100 dark:from-slate-800/40 dark:to-indigo-900/30';
       default: return 'from-white to-slate-50';
     }
   };
 
+  const activeData = REGIONAL_ELEVATION_DATA.find(r => r.region === activeRegion)?.bands || [];
   // Sort descending to show highest elevation at top
-  const sortedBands = [...ELEVATION_BANDS].sort((a, b) => b.elevation - a.elevation);
+  const sortedBands = [...activeData].sort((a, b) => b.elevation - a.elevation);
 
   return (
-    <Card className="border-0 shadow-xl bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl h-full">
+    <Card className="border-0 shadow-xl bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl h-full flex flex-col">
       <CardHeader className="pb-4">
-        <CardTitle className="text-xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
-          <Snowflake className="w-5 h-5 text-primary" />
-          Elevation Snow Levels
+        <CardTitle className="text-xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Snowflake className="w-5 h-5 text-primary" />
+            Elevation Snow Levels
+          </div>
         </CardTitle>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">
           Current conditions across the Tahoe Basin by elevation.
         </p>
+        
+        <Tabs defaultValue="North Lake" value={activeRegion} onValueChange={setActiveRegion} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 bg-slate-200/50 dark:bg-slate-800/50 p-1">
+            <TabsTrigger value="North Lake" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm text-xs font-semibold">
+              <MapPin className="w-3 h-3 mr-1.5" />
+              North Lake
+            </TabsTrigger>
+            <TabsTrigger value="South Lake" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm text-xs font-semibold">
+              <MapPin className="w-3 h-3 mr-1.5" />
+              South Lake
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
       </CardHeader>
-      <CardContent className="space-y-3">
+      
+      <CardContent className="space-y-3 flex-1">
         {sortedBands.map((band) => (
           <div
             key={band.elevation}

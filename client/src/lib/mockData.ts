@@ -6,6 +6,11 @@ export interface ElevationData {
   baseDepthInches: number;
 }
 
+export interface RegionElevationData {
+  region: 'North Lake' | 'South Lake';
+  bands: ElevationData[];
+}
+
 export interface RouteData {
   id: string;
   name: string;
@@ -21,12 +26,29 @@ export interface RouteData {
   };
 }
 
-export const ELEVATION_BANDS: ElevationData[] = [
-  { elevation: 5000, condition: 'Rain', tempF: 36, newSnowInches: 0, baseDepthInches: 0 },
-  { elevation: 6000, condition: 'Mixed', tempF: 32, newSnowInches: 2, baseDepthInches: 18 },
-  { elevation: 7000, condition: 'Heavy Snow', tempF: 28, newSnowInches: 14, baseDepthInches: 64 },
-  { elevation: 8000, condition: 'Blizzard', tempF: 22, newSnowInches: 24, baseDepthInches: 112 },
+export const REGIONAL_ELEVATION_DATA: RegionElevationData[] = [
+  {
+    region: 'North Lake',
+    bands: [
+      { elevation: 5000, condition: 'Rain', tempF: 37, newSnowInches: 0, baseDepthInches: 0 },
+      { elevation: 6000, condition: 'Mixed', tempF: 33, newSnowInches: 1, baseDepthInches: 12 },
+      { elevation: 7000, condition: 'Heavy Snow', tempF: 29, newSnowInches: 10, baseDepthInches: 54 },
+      { elevation: 8000, condition: 'Blizzard', tempF: 23, newSnowInches: 18, baseDepthInches: 98 },
+    ]
+  },
+  {
+    region: 'South Lake',
+    bands: [
+      { elevation: 5000, condition: 'Rain', tempF: 35, newSnowInches: 0, baseDepthInches: 2 },
+      { elevation: 6000, condition: 'Snow', tempF: 31, newSnowInches: 4, baseDepthInches: 24 },
+      { elevation: 7000, condition: 'Heavy Snow', tempF: 27, newSnowInches: 16, baseDepthInches: 72 },
+      { elevation: 8000, condition: 'Blizzard', tempF: 21, newSnowInches: 28, baseDepthInches: 126 },
+    ]
+  }
 ];
+
+// Keep for backwards compatibility if needed, or remove later
+export const ELEVATION_BANDS = REGIONAL_ELEVATION_DATA[0].bands;
 
 export const ROUTES: RouteData[] = [
   {
