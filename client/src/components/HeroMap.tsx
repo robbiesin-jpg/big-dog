@@ -133,15 +133,26 @@ export function HeroMap() {
               <div className="flex flex-col gap-2 p-1">
                 <h4 className="font-semibold text-slate-800 text-sm">{camera.name}</h4>
                 <div className="relative w-full aspect-video rounded-md overflow-hidden bg-slate-100 border border-slate-200">
-                  <img 
-                    src={camera.imageUrl} 
-                    alt={camera.name}
-                    className="object-cover w-full h-full"
-                    onError={(e: any) => {
-                      e.target.src = 'https://images.unsplash.com/photo-1418985227304-f32df7d84e39?w=400&auto=format&fit=crop&q=60';
-                      e.target.classList.add('opacity-80', 'grayscale');
-                    }}
-                  />
+                  {camera.videoUrl ? (
+                    <video 
+                      src={camera.videoUrl} 
+                      autoPlay 
+                      loop 
+                      muted 
+                      playsInline
+                      className="object-cover w-full h-full"
+                    />
+                  ) : (
+                    <img 
+                      src={camera.imageUrl} 
+                      alt={camera.name}
+                      className="object-cover w-full h-full"
+                      onError={(e: any) => {
+                        e.target.src = 'https://images.unsplash.com/photo-1418985227304-f32df7d84e39?w=400&auto=format&fit=crop&q=60';
+                        e.target.classList.add('opacity-80', 'grayscale');
+                      }}
+                    />
+                  )}
                   <Badge className="absolute top-1 right-1 bg-black/60 text-white text-[10px] h-4 font-mono px-1 shadow-sm border-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse mr-1" />
                     LIVE

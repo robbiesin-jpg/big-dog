@@ -67,12 +67,23 @@ function CameraCard({ camera }: { camera: any }) {
   return (
     <div className="group relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-black/5 hover:shadow-lg transition-all duration-300">
       <AspectRatio ratio={16 / 9} className="bg-slate-100 dark:bg-slate-900 overflow-hidden">
-        <img 
-          src={camera.imageUrl} 
-          alt={camera.name}
-          className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700"
-          onError={handleImageError}
-        />
+        {camera.videoUrl ? (
+          <video 
+            src={camera.videoUrl} 
+            autoPlay 
+            loop 
+            muted 
+            playsInline
+            className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700"
+          />
+        ) : (
+          <img 
+            src={camera.imageUrl} 
+            alt={camera.name}
+            className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700"
+            onError={handleImageError}
+          />
+        )}
         
         {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />

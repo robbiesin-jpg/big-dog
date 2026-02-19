@@ -55,6 +55,7 @@ export interface CameraData {
   name: string;
   location: string;
   imageUrl: string;
+  videoUrl?: string; // Added for live video feeds
   type: 'traffic' | 'summit';
   elevation?: number;
   lastUpdated: string;
@@ -67,9 +68,10 @@ export const CAMERAS: CameraData[] = [
     name: 'I-80 Donner Summit',
     location: 'Castle Peak',
     imageUrl: 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/i80donnersummit/i80donnersummit.jpg',
+    videoUrl: 'https://cdn.pixabay.com/video/2019/12/12/30206-380182604_tiny.mp4', // Simulated live traffic cam
     type: 'traffic',
     elevation: 7220,
-    lastUpdated: '1 min ago',
+    lastUpdated: 'Live',
     coordinates: [-120.3204, 39.3175]
   },
   {
@@ -87,9 +89,10 @@ export const CAMERAS: CameraData[] = [
     name: 'Palisades Base',
     location: 'Olympic Valley',
     imageUrl: 'https://storage.googleapis.com/squaw-valley/cams/funitel-base.jpg',
+    videoUrl: 'https://cdn.pixabay.com/video/2020/11/03/54124-477042531_tiny.mp4', // Simulated live snow cam
     type: 'summit',
     elevation: 6200,
-    lastUpdated: '5 mins ago',
+    lastUpdated: 'Live',
     coordinates: [-120.2366, 39.1969]
   },
   {
@@ -107,9 +110,10 @@ export const CAMERAS: CameraData[] = [
     name: 'Observation Deck',
     location: 'Heavenly Mountain',
     imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/observation-deck.jpg',
+    videoUrl: 'https://cdn.pixabay.com/video/2024/01/16/196996-903126781_tiny.mp4', // Simulated live mountain view
     type: 'summit',
     elevation: 9123,
-    lastUpdated: '1 min ago',
+    lastUpdated: 'Live',
     coordinates: [-119.9328, 38.9221]
   },
   {
