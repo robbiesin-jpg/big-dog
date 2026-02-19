@@ -4,7 +4,7 @@ import maplibregl from "maplibre-gl";
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Badge } from "@/components/ui/badge";
 import { ROUTES, ROUTE_LINES, CAMERAS } from "@/lib/mockData";
-import { Camera } from "lucide-react";
+import { Camera, ExternalLink } from "lucide-react";
 
 // Use a known public token for prototyping
 const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
@@ -131,7 +131,20 @@ export function HeroMap() {
               maxWidth="300px"
             >
               <div className="flex flex-col gap-2 p-1">
-                <h4 className="font-semibold text-slate-800 text-sm">{camera.name}</h4>
+                <div className="flex items-center justify-between">
+                  <h4 className="font-semibold text-slate-800 text-sm">{camera.name}</h4>
+                  {camera.sourceUrl && (
+                    <a 
+                      href={camera.sourceUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-primary hover:text-primary/80 transition-colors"
+                      title="View Official Camera Feed"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
                 <div className="relative w-full aspect-video rounded-md overflow-hidden bg-slate-100 border border-slate-200">
                   {camera.videoUrl ? (
                     <video 

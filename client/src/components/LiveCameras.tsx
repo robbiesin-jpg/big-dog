@@ -1,7 +1,7 @@
 import { CAMERAS } from "@/lib/mockData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Camera, Mountain, MapPin, Clock } from "lucide-react";
+import { Camera, Mountain, MapPin, Clock, ExternalLink } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
@@ -99,6 +99,18 @@ function CameraCard({ camera }: { camera: any }) {
             </Badge>
           )}
         </div>
+
+        {camera.sourceUrl && (
+          <a 
+            href={camera.sourceUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="absolute top-3 right-3 bg-black/40 hover:bg-black/80 text-white p-2 rounded-full backdrop-blur-md transition-colors shadow-sm cursor-pointer z-10 pointer-events-auto"
+            title="View Official Camera Feed"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
 
         <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end">
           <div>

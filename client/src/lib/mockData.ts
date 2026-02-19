@@ -56,6 +56,7 @@ export interface CameraData {
   location: string;
   imageUrl: string;
   videoUrl?: string; // Added for live video feeds
+  sourceUrl?: string; // Added for external links
   type: 'traffic' | 'summit';
   elevation?: number;
   lastUpdated: string;
@@ -90,6 +91,7 @@ export const CAMERAS: CameraData[] = [
     location: 'Olympic Valley',
     imageUrl: 'https://storage.googleapis.com/squaw-valley/cams/funitel-base.jpg',
     videoUrl: 'https://cdn.pixabay.com/video/2020/11/03/54124-477042531_tiny.mp4', // Simulated live snow cam
+    sourceUrl: 'https://www.palisadestahoe.com/mountain-information/webcams',
     type: 'summit',
     elevation: 6200,
     lastUpdated: 'Live',
