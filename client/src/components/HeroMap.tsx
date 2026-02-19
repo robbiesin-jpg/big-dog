@@ -5,9 +5,8 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { Badge } from "@/components/ui/badge";
 import { ROUTES } from "@/lib/mockData";
 
-// Add Mapbox access token - for this prototype we're using a public default token
-// In a real app this should be in .env
-const MAPBOX_TOKEN = "pk.eyJ1Ijoidm1wY2FydGUiLCJhIjoiY2xwYm8zMmc5MDg5NjJqcGx5NjFqdzFpciJ9.H3gB5A81T_1d91n8wN_J_w";
+// Use a known public token for prototyping
+const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
 
 export function HeroMap() {
   const [viewState, setViewState] = useState({
