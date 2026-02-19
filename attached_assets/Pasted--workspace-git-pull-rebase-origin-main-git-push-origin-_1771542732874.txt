@@ -1,0 +1,57 @@
+~/workspace$ git pull --rebase origin main
+git push origin main
+fatal: couldn't find remote ref main
+Enumerating objects: 231, done.
+Counting objects: 100% (231/231), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (224/224), done.
+Writing objects: 100% (231/231), 4.61 MiB | 5.71 MiB/s, done.
+Total 231 (delta 88), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (88/88), done.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: 
+remote: - GITHUB PUSH PROTECTION
+remote:   —————————————————————————————————————————
+remote:     Resolve the following violations before pushing again
+remote: 
+remote:     - Push cannot contain secrets
+remote: 
+remote:     
+remote:      (?) Learn how to resolve a blocked push
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+remote:     
+remote:     
+remote:       —— Mapbox Secret Access Token ————————————————————————
+remote:        locations:
+remote:          - commit: 5709728897a3467ee5902da8e3bd51621c9d3b33
+remote:            path: client/src/components/HeroMap.tsx:9
+remote:          - commit: e5fc2106fc27ffb85aee1744ef51445a73a8c38f
+remote:            path: client/src/components/HeroMap.tsx:9
+remote:          - commit: 69126452282922c15e2ae61d67f3b8aee6f0c0dd
+remote:            path: client/src/components/HeroMap.tsx:9
+remote:          - commit: 43dbab6f8ddfac1e5e5ac4cbc4cff7c785c7c3c5
+remote:            path: client/src/components/HeroMap.tsx:10
+remote:          - commit: be7061a55735f7e1466e15f6148cd10ae8f73618
+remote:            path: client/src/components/HeroMap.tsx:10
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/robbiesin-jpg/Tahoe-Weather-Watch/security/secret-scanning/unblock-secret/39uMpvEJtNSdkozpKlK3jdx2sR7
+remote:     
+remote:     
+remote:       —— Mapbox Secret Access Token ————————————————————————
+remote:        locations:
+remote:          - commit: 657fa77e3577272c903f24cdb35cfac7bdf519d9
+remote:            path: client/src/components/HeroMap.tsx:10
+remote:          - commit: 2b106ee40c932cb89913f4eb701c62916c51f51e
+remote:            path: client/src/components/HeroMap.tsx:10
+remote:     
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+remote:        https://github.com/robbiesin-jpg/Tahoe-Weather-Watch/security/secret-scanning/unblock-secret/39uMpyKKjn2kwzonFQDPKs3xeSb
+remote:     
+remote: 
+remote: 
+To https://github.com/robbiesin-jpg/Tahoe-Weather-Watch
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/robbiesin-jpg/Tahoe-Weather-Watch'
+~/workspace$ 
+
