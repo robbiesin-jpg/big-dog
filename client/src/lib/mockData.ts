@@ -50,6 +50,55 @@ export const REGIONAL_ELEVATION_DATA: RegionElevationData[] = [
 // Keep for backwards compatibility if needed, or remove later
 export const ELEVATION_BANDS = REGIONAL_ELEVATION_DATA[0].bands;
 
+export interface CameraData {
+  id: string;
+  name: string;
+  location: string;
+  imageUrl: string;
+  type: 'traffic' | 'summit';
+  elevation?: number;
+  lastUpdated: string;
+}
+
+export const CAMERAS: CameraData[] = [
+  {
+    id: 'cam-i80-donner',
+    name: 'I-80 Donner Summit',
+    location: 'Castle Peak',
+    imageUrl: 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/i80donnersummit/i80donnersummit.jpg',
+    type: 'traffic',
+    elevation: 7220,
+    lastUpdated: '1 min ago'
+  },
+  {
+    id: 'cam-us50-echo',
+    name: 'US-50 Echo Summit',
+    location: 'Echo Summit',
+    imageUrl: 'https://cwwp2.dot.ca.gov/data/d3/cctv/image/us50echosummit/us50echosummit.jpg',
+    type: 'traffic',
+    elevation: 7382,
+    lastUpdated: 'Live'
+  },
+  {
+    id: 'cam-palisades-base',
+    name: 'Palisades Base',
+    location: 'Olympic Valley',
+    imageUrl: 'https://storage.googleapis.com/squaw-valley/cams/funitel-base.jpg',
+    type: 'summit',
+    elevation: 6200,
+    lastUpdated: '5 mins ago'
+  },
+  {
+    id: 'cam-heavenly-tamarack',
+    name: 'Tamarack Lodge',
+    location: 'Heavenly Mountain',
+    imageUrl: 'https://www.skiheavenly.com/-/aemasset/sitecore/skiheavenly/webcams/tamarack.jpg',
+    type: 'summit',
+    elevation: 9150,
+    lastUpdated: '2 mins ago'
+  }
+];
+
 export const ROUTES: RouteData[] = [
   {
     id: 'i80',

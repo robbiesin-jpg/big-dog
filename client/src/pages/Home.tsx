@@ -3,6 +3,7 @@ import { RoadStatus } from "@/components/RoadStatus";
 import { SnowElevation } from "@/components/SnowElevation";
 import { Button } from "@/components/ui/button";
 import { BellRing, Mountain } from "lucide-react";
+import { LiveCameras } from "@/components/LiveCameras";
 import snowRoadBg from "@/assets/images/snow-road.png";
 
 export default function Home() {
@@ -57,6 +58,10 @@ export default function Home() {
               
               <section aria-label="Road Conditions">
                 <RoadStatus />
+              </section>
+              
+              <section aria-label="Live Cameras">
+                <LiveCameras />
               </section>
             </div>
 
