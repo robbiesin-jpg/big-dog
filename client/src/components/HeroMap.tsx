@@ -7,8 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Camera, ExternalLink, Loader2 } from "lucide-react";
 import type { RouteData, CameraData } from "@shared/schema";
 
-const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
-
 export function HeroMap() {
   const [viewState, setViewState] = useState({
     longitude: -120.0,
