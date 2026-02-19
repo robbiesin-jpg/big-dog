@@ -1,11 +1,18 @@
-import { REGIONAL_ELEVATION_DATA } from "@/lib/mockData";
-import { CloudRain, CloudSnow, Snowflake, Wind, MapPin } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { CloudRain, CloudSnow, Snowflake, Wind, MapPin, Loader2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
+import type { RegionElevationData } from "@shared/schema";
 
 export function SnowElevation() {
   const [activeRegion, setActiveRegion] = useState('North Lake');
+
+  const { data: elevationData, isLoading } = useQuery<RegionElevationData[]>({
+    queryKey: ["/api/conditions/snow"],
+    staleTime: 60000,
+    refetchInterval: 60000,
+  });
 
   const getIcon = (condition: string) => {
     switch (condition) {
@@ -29,8 +36,7 @@ export function SnowElevation() {
     }
   };
 
-  const activeData = REGIONAL_ELEVATION_DATA.find(r => r.region === activeRegion)?.bands || [];
-  // Sort descending to show highest elevation at top
+  const activeData = elevationData?.find(r => r.region === activeRegion)?.bands || [];
   const sortedBands = [...activeData].sort((a, b) => b.elevation - a.elevation);
 
   return (
@@ -61,43 +67,49 @@ export function SnowElevation() {
       </CardHeader>
       
       <CardContent className="space-y-3 flex-1">
-        {sortedBands.map((band) => (
-          <div
-            key={band.elevation}
-            className={`flex items-center justify-between p-4 rounded-xl border border-white/20 dark:border-white/10 shadow-sm bg-gradient-to-r ${getGradient(band.condition)} transition-all hover:scale-[1.02]`}
-            data-testid={`elevation-band-${band.elevation}`}
-          >
-            <div className="flex items-center gap-4">
-              <div className="flex flex-col items-center justify-center bg-white/80 dark:bg-black/40 rounded-lg p-2 min-w-16 shadow-sm">
-                <span className="font-mono text-lg font-bold text-slate-700 dark:text-slate-200">
-                  {band.elevation / 1000}K
-                </span>
-                <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 tracking-wider">
-                  Feet
-                </span>
-              </div>
-              <div>
-                <h4 className="font-semibold text-slate-800 dark:text-slate-100">{band.condition}</h4>
-                <div className="flex items-center gap-3 mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
-                  <span className="flex items-center gap-1">
-                    <span className="text-blue-500 dark:text-blue-400">{band.tempF}°F</span>
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="w-6 h-6 animate-spin text-primary" />
+          </div>
+        ) : (
+          sortedBands.map((band) => (
+            <div
+              key={band.elevation}
+              className={`flex items-center justify-between p-4 rounded-xl border border-white/20 dark:border-white/10 shadow-sm bg-gradient-to-r ${getGradient(band.condition)} transition-all hover:scale-[1.02]`}
+              data-testid={`elevation-band-${band.elevation}`}
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex flex-col items-center justify-center bg-white/80 dark:bg-black/40 rounded-lg p-2 min-w-16 shadow-sm">
+                  <span className="font-mono text-lg font-bold text-slate-700 dark:text-slate-200">
+                    {band.elevation / 1000}K
                   </span>
-                  <span className="opacity-50">•</span>
-                  <span>+{band.newSnowInches}" New</span>
+                  <span className="text-[10px] uppercase font-semibold text-slate-500 dark:text-slate-400 tracking-wider">
+                    Feet
+                  </span>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-slate-800 dark:text-slate-100">{band.condition}</h4>
+                  <div className="flex items-center gap-3 mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <span className="text-blue-500 dark:text-blue-400">{band.tempF}°F</span>
+                    </span>
+                    <span className="opacity-50">•</span>
+                    <span>+{band.newSnowInches}" New</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex flex-col items-end gap-1">
+                <div className="bg-white/60 dark:bg-black/30 p-2 rounded-full shadow-sm">
+                  {getIcon(band.condition)}
+                </div>
+                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 font-mono">
+                  {band.baseDepthInches}" Base
                 </div>
               </div>
             </div>
-            
-            <div className="flex flex-col items-end gap-1">
-              <div className="bg-white/60 dark:bg-black/30 p-2 rounded-full shadow-sm">
-                {getIcon(band.condition)}
-              </div>
-              <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 font-mono">
-                {band.baseDepthInches}" Base
-              </div>
-            </div>
-          </div>
-        ))}
+          ))
+        )}
       </CardContent>
     </Card>
   );

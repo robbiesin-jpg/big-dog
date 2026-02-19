@@ -1,13 +1,20 @@
-import { CAMERAS } from "@/lib/mockData";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Camera, Mountain, MapPin, Clock, ExternalLink } from "lucide-react";
+import { Camera, Mountain, MapPin, Clock, ExternalLink, Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import type { CameraData } from "@shared/schema";
 
 export function LiveCameras() {
-  const trafficCams = CAMERAS.filter(c => c.type === 'traffic');
-  const summitCams = CAMERAS.filter(c => c.type === 'summit');
+  const { data: cameras, isLoading } = useQuery<CameraData[]>({
+    queryKey: ["/api/cameras"],
+    staleTime: 60000,
+    refetchInterval: 60000,
+  });
+
+  const trafficCams = cameras?.filter(c => c.type === 'traffic') || [];
+  const summitCams = cameras?.filter(c => c.type === 'summit') || [];
 
   return (
     <Card className="border-0 shadow-xl bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl mt-8">
@@ -24,41 +31,46 @@ export function LiveCameras() {
       </CardHeader>
       
       <CardContent>
-        <Tabs defaultValue="traffic" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-6 bg-slate-200/50 dark:bg-slate-800/50">
-            <TabsTrigger value="traffic" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm">
-              <MapPin className="w-4 h-4 mr-2" />
-              Traffic Cameras
-            </TabsTrigger>
-            <TabsTrigger value="summit" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm">
-              <Mountain className="w-4 h-4 mr-2" />
-              Summit Cameras
-            </TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="traffic" className="mt-0 outline-none">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {trafficCams.map(cam => (
-                <CameraCard key={cam.id} camera={cam} />
-              ))}
-            </div>
-          </TabsContent>
-          
-          <TabsContent value="summit" className="mt-0 outline-none">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {summitCams.map(cam => (
-                <CameraCard key={cam.id} camera={cam} />
-              ))}
-            </div>
-          </TabsContent>
-        </Tabs>
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="w-6 h-6 animate-spin text-primary" />
+          </div>
+        ) : (
+          <Tabs defaultValue="traffic" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 mb-6 bg-slate-200/50 dark:bg-slate-800/50">
+              <TabsTrigger value="traffic" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm">
+                <MapPin className="w-4 h-4 mr-2" />
+                Traffic Cameras
+              </TabsTrigger>
+              <TabsTrigger value="summit" className="rounded-md data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm">
+                <Mountain className="w-4 h-4 mr-2" />
+                Summit Cameras
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="traffic" className="mt-0 outline-none">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {trafficCams.map(cam => (
+                  <CameraCard key={cam.id} camera={cam} />
+                ))}
+              </div>
+            </TabsContent>
+            
+            <TabsContent value="summit" className="mt-0 outline-none">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {summitCams.map(cam => (
+                  <CameraCard key={cam.id} camera={cam} />
+                ))}
+              </div>
+            </TabsContent>
+          </Tabs>
+        )}
       </CardContent>
     </Card>
   );
 }
 
-function CameraCard({ camera }: { camera: any }) {
-  // Use a fallback generic placeholder if real URLs fail in prototype
+function CameraCard({ camera }: { camera: CameraData }) {
   const handleImageError = (e: any) => {
     e.target.src = `https://images.unsplash.com/photo-1418985227304-f32df7d84e39?w=800&auto=format&fit=crop&q=60`;
     e.target.classList.add('opacity-80', 'grayscale');
@@ -85,7 +97,6 @@ function CameraCard({ camera }: { camera: any }) {
           />
         )}
         
-        {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
         
         <div className="absolute top-3 left-3 flex gap-2">

@@ -1,12 +1,12 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Map, { Marker, NavigationControl, Source, Layer, Popup } from "react-map-gl/maplibre";
 import maplibregl from "maplibre-gl";
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Badge } from "@/components/ui/badge";
-import { ROUTES, ROUTE_LINES, CAMERAS } from "@/lib/mockData";
-import { Camera, ExternalLink } from "lucide-react";
+import { Camera, ExternalLink, Loader2 } from "lucide-react";
+import type { RouteData, CameraData } from "@shared/schema";
 
-// Use a known public token for prototyping
 const MAPBOX_TOKEN = "pk.eyJ1IjoicmVwbGl0IiwiYSI6ImNtNzU2MzJmZDA0aHgyanB6cjIxaTNwcTMifQ.3980K1R_gQx_zL2K3u33qA";
 
 export function HeroMap() {
@@ -14,8 +14,8 @@ export function HeroMap() {
     longitude: -120.0,
     latitude: 39.05,
     zoom: 8.5,
-    pitch: 45, // Add pitch for 3D effect
-    bearing: -17.6 // Rotate map slightly for better view of basin
+    pitch: 45,
+    bearing: -17.6
   });
 
   const [hoverInfo, setHoverInfo] = useState<{
@@ -25,6 +25,24 @@ export function HeroMap() {
   } | null>(null);
 
   const [selectedCamera, setSelectedCamera] = useState<string | null>(null);
+
+  const { data: routes } = useQuery<RouteData[]>({
+    queryKey: ["/api/conditions/roads"],
+    staleTime: 60000,
+    refetchInterval: 60000,
+  });
+
+  const { data: routeLines } = useQuery({
+    queryKey: ["/api/conditions/roads/geojson"],
+    staleTime: 60000,
+    refetchInterval: 60000,
+  });
+
+  const { data: cameras } = useQuery<CameraData[]>({
+    queryKey: ["/api/cameras"],
+    staleTime: 60000,
+    refetchInterval: 60000,
+  });
 
   const getMarkerColor = (status: string) => {
     switch (status) {
@@ -40,41 +58,39 @@ export function HeroMap() {
       <Map
         {...viewState}
         onMove={(evt) => setViewState(evt.viewState)}
-        mapStyle="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json" // Free base map that supports pitch/rotation without a token
+        mapStyle="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json"
       >
         <NavigationControl position="top-right" />
         
-        {/* GeoJSON Route Lines for Traffic */}
-        <Source id="route-lines" type="geojson" data={ROUTE_LINES as any}>
-          <Layer 
-            id="route-lines-layer" 
-            type="line" 
-            paint={{
-              'line-color': [
-                'match',
-                ['get', 'status'],
-                'Closed', '#D32F2F', // Red for closed/blocked
-                'Chains Required', '#FF6F00', // Orange for heavy traffic/chains
-                'Open', '#388E3C', // Green
-                '#888'
-              ],
-              'line-width': 5,
-              'line-opacity': 0.8
-            }}
-          />
-        </Source>
+        {routeLines && (
+          <Source id="route-lines" type="geojson" data={routeLines as any}>
+            <Layer 
+              id="route-lines-layer" 
+              type="line" 
+              paint={{
+                'line-color': [
+                  'match',
+                  ['get', 'status'],
+                  'Closed', '#D32F2F',
+                  'Chains Required', '#FF6F00',
+                  'Open', '#388E3C',
+                  '#888'
+                ],
+                'line-width': 5,
+                'line-opacity': 0.8
+              }}
+            />
+          </Source>
+        )}
         
-        {ROUTES.map((route) => (
+        {(routes || []).map((route) => (
           <Marker
             key={route.id}
             longitude={route.coordinates[0]}
             latitude={route.coordinates[1]}
             anchor="bottom"
             onClick={(e) => {
-              // Prevent map from moving when clicking marker
               e.originalEvent.stopPropagation();
-              
-              // Could open a modal or scroll to the accordion item here
               const accordion = document.querySelector(`[data-testid="route-accordion-${route.id}"]`);
               if (accordion) {
                 accordion.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -94,8 +110,7 @@ export function HeroMap() {
           </Marker>
         ))}
 
-        {/* Camera Markers */}
-        {CAMERAS.map((camera) => (
+        {(cameras || []).map((camera) => (
           <Marker
             key={camera.id}
             longitude={camera.coordinates[0]}
@@ -114,9 +129,8 @@ export function HeroMap() {
           </Marker>
         ))}
 
-        {/* Camera Popup */}
         {selectedCamera && (() => {
-          const camera = CAMERAS.find(c => c.id === selectedCamera);
+          const camera = cameras?.find(c => c.id === selectedCamera);
           if (!camera) return null;
           
           return (
@@ -179,9 +193,6 @@ export function HeroMap() {
             </Popup>
           );
         })()}
-
-        {/* Hover Tooltip implementation within map bounds is tricky, 
-            so we render it as an absolute div on top of the map container when hoverInfo exists */}
       </Map>
 
       {hoverInfo && (
@@ -190,11 +201,11 @@ export function HeroMap() {
           style={{ 
             left: '50%', 
             top: '50%',
-            transform: 'translate(-50%, -150%)', // Rough estimation to show above center marker
+            transform: 'translate(-50%, -150%)',
           }}
         >
           {(() => {
-            const route = ROUTES.find(r => r.id === hoverInfo.id);
+            const route = routes?.find(r => r.id === hoverInfo.id);
             if (!route) return null;
             return (
               <>
@@ -209,7 +220,6 @@ export function HeroMap() {
         </div>
       )}
 
-      {/* Info Legend */}
       <div className="absolute bottom-6 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl p-4 shadow-xl pointer-events-none">
         <h3 className="text-slate-800 dark:text-white font-semibold text-xs mb-3 uppercase tracking-wider font-mono">Basin Overview</h3>
         <div className="flex gap-4">
